@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bookmark Manager</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 500px;
+      margin: auto;
+      padding: 20px;
+      background: #f4f4f4;
+    }
+    h1 {
+      text-align: center;
+    }
+    input,
+    button {
+      padding: 10px;
+      margin: 5px 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      background: white;
+      margin: 5px 0;
+      padding: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: 5px;
+    }
+    a {
+      text-decoration: none;
+      color: #0077cc;
+      word-break: break-all;
+    }
+    button.delete {
+      background: #e74c3c;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      cursor: pointer;
+      border-radius: 3px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>📑 Bookmark Manager</h1>
+  <input type="text" id="name" placeholder="Website Name" />
+  <input
+    type="text"
+    id="url"
+    placeholder="Website URL (include https://)"
+  />
+  <button onclick="addBookmark()">Add Bookmark</button>
+
+  <ul id="bookmarkList"></ul>
+
+  <script>
+    let bookmarks = JSON.parse(localStorage.getItem("bookmarks")) || [];
+
+    function renderBookmarks() {
+      const list = document.getElementById("bookmarkList");
+      list.innerHTML = "";
+      bookmarks.forEach((bm, index) => {
+        list.innerHTML += `
+          <li>
+            <a href="${bm.url}" target="_blank" rel="noopener noreferrer">${bm.name}</a>
+            <button class="delete" onclick="deleteBookmark(${index})">X</button>
+          </li>
+        `;
+      });
+    }
+
+    function addBookmark() {
+      const name = document.getElementById("name").value.trim();
+      let url = document.getElementById("url").value.trim();
+
+      if (!name || !url) {
+        alert("Please enter both name and URL!");
+        return;
+      }
+
+      // If user forgets https://, add it automatically
+      if (!url.startsWith("http://") && !url.startsWith("https://")) {
+        url = "https://" + url;
+      }
+
+      bookmarks.push({ name, url });
+      localStorage.setItem("bookmarks", JSON.stringify(bookmarks));
+      document.getElementById("name").value = "";
+      document.getElementById("url").value = "";
+      renderBookmarks();
+    }
+
+    function deleteBookmark(index) {
+      bookmarks.splice(index, 1);
+      localStorage.setItem("bookmarks", JSON.stringify(bookmarks));
+      renderBookmarks();
+    }
+
+    renderBookmarks();
+  </script>
+</body>
+</html>
