@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>John Doe | Photography</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827; /* Tailwind gray-900 */
+        }
+        .gallery-img-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0);
+            transition: background 0.3s ease-in-out;
+        }
+        .gallery-img-container:hover::before {
+            background: rgba(0, 0, 0, 0.5);
+        }
+        .gallery-img-container .view-text {
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+        .gallery-img-container:hover .view-text {
+            opacity: 1;
+        }
+        .lightbox {
+            transition: opacity 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="text-gray-200">
+
+    <!-- Header & Navigation -->
+    <header class="bg-gray-900/80 backdrop-blur-sm fixed top-0 left-0 right-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-extrabold text-white tracking-tight">JD Photography</a>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#gallery" class="text-gray-300 hover:text-white transition duration-300">Gallery</a>
+                <a href="#about" class="text-gray-300 hover:text-white transition duration-300">About</a>
+                <a href="#contact" class="text-gray-300 hover:text-white transition duration-300">Contact</a>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden text-white">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+            <a href="#gallery" class="block py-2 text-gray-300 hover:text-white transition duration-300">Gallery</a>
+            <a href="#about" class="block py-2 text-gray-300 hover:text-white transition duration-300">About</a>
+            <a href="#contact" class="block py-2 text-gray-300 hover:text-white transition duration-300">Contact</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main>
+        <section id="home" class="h-screen bg-cover bg-center flex items-center justify-center text-center" style="background-image: url('https://placehold.co/1920x1080/111827/ffffff?text=Your+Epic+Photo+Here');">
+            <div class="bg-black/60 p-8 md:p-12 rounded-lg">
+                <h1 class="text-4xl md:text-6xl font-extrabold text-white leading-tight mb-4">Capturing Moments, Creating Stories</h1>
+                <p class="text-lg md:text-xl text-gray-300 mb-8 max-w-2xl mx-auto">Exploring the world through my lens, one frame at a time.</p>
+                <a href="#gallery" class="bg-sky-500 hover:bg-sky-600 text-white font-bold py-3 px-8 rounded-full text-lg transition duration-300 transform hover:scale-105">View My Work</a>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="py-20 md:py-32 bg-gray-900">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Portfolio</h2>
+                    <p class="text-gray-400 max-w-xl mx-auto">A selection of my favorite shots. Click on any image to view it larger.</p>
+                </div>
+                <!-- Image Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                    <!-- Images will be inserted here. You can add more by following the pattern -->
+                    <div class="group gallery-img-container relative overflow-hidden rounded-lg cursor-pointer">
+                        <img src="https://placehold.co/600x400/3498db/ffffff?text=Portrait+1" alt="Portrait Photography" class="gallery-item w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <p class="view-text text-white text-lg font-bold">View</p>
+                        </div>
+                    </div>
+                    <div class="group gallery-img-container relative overflow-hidden rounded-lg cursor-pointer md:col-span-2">
+                        <img src="https://placehold.co/800x400/2ecc71/ffffff?text=Landscape+1" alt="Landscape Photography" class="gallery-item w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <p class="view-text text-white text-lg font-bold">View</p>
+                        </div>
+                    </div>
+                    <div class="group gallery-img-container relative overflow-hidden rounded-lg cursor-pointer">
+                        <img src="https://placehold.co/600x400/e74c3c/ffffff?text=Street+1" alt="Street Photography" class="gallery-item w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <p class="view-text text-white text-lg font-bold">View</p>
+                        </div>
+                    </div>
+                     <div class="group gallery-img-container relative overflow-hidden rounded-lg cursor-pointer">
+                        <img src="https://placehold.co/600x800/f1c40f/ffffff?text=Portrait+2" alt="Portrait Photography" class="gallery-item w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <p class="view-text text-white text-lg font-bold">View</p>
+                        </div>
+                    </div>
+                    <div class="group gallery-img-container relative overflow-hidden rounded-lg cursor-pointer">
+                        <img src="https://placehold.co/600x400/9b59b6/ffffff?text=Wildlife+1" alt="Wildlife Photography" class="gallery-item w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <p class="view-text text-white text-lg font-bold">View</p>
+                        </div>
+                    </div>
+                    <div class="group gallery-img-container relative overflow-hidden rounded-lg cursor-pointer md:col-span-2">
+                        <img src="https://placehold.co/800x400/1abc9c/ffffff?text=Landscape+2" alt="Landscape Photography" class="gallery-item w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <p class="view-text text-white text-lg font-bold">View</p>
+                        </div>
+                    </div>
+                    <div class="group gallery-img-container relative overflow-hidden rounded-lg cursor-pointer">
+                        <img src="https://placehold.co/600x400/e67e22/ffffff?text=Street+2" alt="Street Photography" class="gallery-item w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <p class="view-text text-white text-lg font-bold">View</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-20 md:py-32 bg-gray-800">
+            <div class="container mx-auto px-6 flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/3">
+                    <img src="https://placehold.co/400x400/cccccc/111827?text=Your+Portrait" alt="Your Name" class="rounded-full w-64 h-64 mx-auto md:mx-0 object-cover shadow-2xl">
+                </div>
+                <div class="md:w-2/3 text-center md:text-left">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">About Me</h2>
+                    <p class="text-gray-300 mb-4 leading-relaxed">
+                        Hi, I'm John Doe, a passionate photographer based in [Your City]. My journey started with a simple film camera, and since then, I've been fascinated by the power of a single image to tell a complex story. I specialize in landscape and portrait photography, always seeking to capture authentic moments and the beauty of the world around us.
+                    </p>
+                    <p class="text-gray-300 leading-relaxed">
+                        When I'm not behind the camera, you can find me hiking in the mountains, exploring new cities, or enjoying a good cup of coffee. Let's connect and create something beautiful together!
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 md:py-32 bg-gray-900">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Get In Touch</h2>
+                <p class="text-gray-400 max-w-xl mx-auto mb-8">
+                    Have a project in mind, a question, or just want to say hello? I'd love to hear from you.
+                </p>
+                <a href="mailto:hello@johndoe.com" class="bg-sky-500 hover:bg-sky-600 text-white font-bold py-3 px-8 rounded-full text-lg transition duration-300 inline-block transform hover:scale-105">hello@johndoe.com</a>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-800 py-8">
+        <div class="container mx-auto px-6 text-center text-gray-400">
+             <div class="flex justify-center space-x-6 mb-4">
+                 <!-- Replace with your social media links -->
+                 <a href="#" class="hover:text-white transition duration-300">
+                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.85s-.011 3.584-.069 4.85c-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07s-3.584-.012-4.85-.07c-3.252-.148-4.771-1.691-4.919-4.919-.058-1.265-.069-1.645-.069-4.85s.011-3.584.069-4.85c.149-3.225 1.664-4.771 4.919-4.919 1.266-.057 1.644-.069 4.85-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948s.014 3.667.072 4.947c.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072s3.667-.014 4.947-.072c4.358-.2 6.78-2.618 6.98-6.98.059-1.281.073-1.689.073-4.948s-.014-3.667-.072-4.947c-.2-4.358-2.618-6.78-6.98-6.98-1.281-.058-1.689-.072-4.948-.072zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44 1.441-.645 1.441-1.44-.645-1.44-1.441-1.44z"/></svg>
+                 </a>
+                 <a href="#" class="hover:text-white transition duration-300">
+                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616v.064c0 2.298 1.634 4.218 3.82 4.654-.757.205-1.547.242-2.344.087.625 1.942 2.441 3.328 4.6 3.364-1.84 1.445-4.162 2.24-6.66 1.867 2.096 1.344 4.596 2.126 7.245 2.126 8.284 0 12.812-6.85 12.5-12.85.885-.636 1.656-1.425 2.264-2.353z"/></svg>
+                 </a>
+                 <a href="#" class="hover:text-white transition duration-300">
+                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                 </a>
+             </div>
+            <p>&copy; 2025 John Doe Photography. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox hidden fixed inset-0 bg-black/90 flex items-center justify-center z-50 p-4 opacity-0">
+        <img id="lightbox-img" src="" alt="Enlarged view" class="max-w-full max-h-full rounded-lg shadow-2xl">
+        <button id="lightbox-close" class="absolute top-6 right-6 text-white text-4xl">&times;</button>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when a link is clicked
+        mobileMenu.addEventListener('click', (e) => {
+            if (e.target.tagName === 'A') {
+                mobileMenu.classList.add('hidden');
+            }
+        });
+
+        // Lightbox functionality
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxClose = document.getElementById('lightbox-close');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        galleryItems.forEach(item => {
+            item.parentElement.addEventListener('click', () => {
+                const imgSrc = item.getAttribute('src');
+                lightboxImg.setAttribute('src', imgSrc);
+                lightbox.classList.remove('hidden');
+                setTimeout(() => lightbox.classList.remove('opacity-0'), 10); // Fade in
+                document.body.style.overflow = 'hidden'; // Prevent scrolling
+            });
+        });
+
+        function closeLightbox() {
+            lightbox.classList.add('opacity-0');
+            setTimeout(() => {
+                lightbox.classList.add('hidden');
+                document.body.style.overflow = 'auto'; // Restore scrolling
+            }, 300); // Match transition duration
+        }
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        
+        // Close lightbox when clicking on the background
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                closeLightbox();
+            }
+        });
+
+        // Close lightbox with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) {
+                closeLightbox();
+            }
+        });
+
+    </script>
+</body>
+</html>
+
